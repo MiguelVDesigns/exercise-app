@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react';
+import RepetitionExercise from './components/RepetitionExercise';
+import DurationExercise from './components/DurationExercise';
 
 function App() {
-  return (
+    const [currentScreen, setCurrentScreen] = useState("menu");
+    const [selectedExercise, setSelectedExercise] = useState("");
+
+let content;
+
+if (currentScreen === "menu") {
+    content = (
+        <div>
+            <h1>Go Do Something!</h1>
+            <p>Select an exercise:</p>
+            <button onClick={() => { setCurrentScreen("repetition"); setSelectedExercise("Push-ups"); }}>Push-ups</button>
+            <br /><br />
+            <button onClick={() => { setCurrentScreen("duration"); setSelectedExercise("Bicycling"); }}>Bicycling</button>
+            <br /><br />
+            <button onClick={() => { setCurrentScreen("repetition"); setSelectedExercise("Jumping Jacks"); }}>Jumping Jacks</button>
+            <br /><br />
+            <button onClick={() => { setCurrentScreen("duration"); setSelectedExercise("Running"); }}>Running</button>
+            <br /><br />
+            <button onClick={() => { setCurrentScreen("repetition"); setSelectedExercise("Sit-ups"); }}>Sit-ups</button>
+        </div>
+    );
+} else if (currentScreen === "repetition") {
+    content = <RepetitionExercise name={selectedExercise} onReturn={() => setCurrentScreen("menu")} />;
+} else if (currentScreen === "duration") {
+    content = <DurationExercise name={selectedExercise} onReturn={() => setCurrentScreen("menu")} />;
+}
+
+return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+        {content}
     </div>
-  );
+    );
 }
 
 export default App;
